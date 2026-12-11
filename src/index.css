@@ -59,3 +59,104 @@ body {
   -webkit-text-stroke: 1px rgba(225, 224, 204, 0.5);
   color: transparent;
 }
+
+/* Blog article typography */
+.blog-prose {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: rgba(225, 224, 204, 0.8);
+}
+.blog-prose > * + * {
+  margin-top: 1.4em;
+}
+.blog-prose h2 {
+  margin-top: 2.4em;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: #e1e0cc;
+}
+.blog-prose h3 {
+  margin-top: 2em;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e1e0cc;
+}
+.blog-prose strong {
+  color: #e1e0cc;
+  font-weight: 700;
+}
+.blog-prose a {
+  color: #e1e0cc;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(225, 224, 204, 0.4);
+}
+.blog-prose a:hover {
+  text-decoration-color: #e1e0cc;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.3em;
+}
+.blog-prose ul {
+  list-style: none;
+}
+.blog-prose ul li {
+  position: relative;
+}
+.blog-prose ul li::before {
+  content: '—';
+  position: absolute;
+  left: -1.3em;
+  color: rgba(225, 224, 204, 0.4);
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.5em;
+}
+.blog-prose blockquote {
+  border-left: 1px solid rgba(225, 224, 204, 0.4);
+  padding-left: 1.5rem;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.35;
+  color: #e1e0cc;
+}
+.blog-prose blockquote * {
+  font-family: inherit;
+}
+.blog-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: rgba(225, 224, 204, 0.08);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+.blog-prose pre {
+  background: #0c0c0b;
+  border: 1px solid rgba(225, 224, 204, 0.1);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.blog-prose pre code,
+.blog-prose pre code * {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: none;
+  padding: 0;
+}
+.blog-prose img {
+  border-radius: 12px;
+  width: 100%;
+}
+.blog-prose hr {
+  border-color: rgba(225, 224, 204, 0.15);
+}

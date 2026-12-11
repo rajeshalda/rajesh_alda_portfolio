@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type Lenis from 'lenis'
+import { useLocation, useNavigate } from 'react-router-dom'
 import Magnetic from './Magnetic'
 
-const LINKS = [
+const LINKS: { num: string; label: string; id: string; path?: string }[] = [
   { num: '01', label: 'About', id: 'about' },
   { num: '02', label: 'Projects', id: 'projects' },
   { num: '03', label: 'Experience', id: 'experience' },
-  { num: '04', label: 'Contact', id: 'contact' },
+  { num: '04', label: 'Blog', id: 'blog', path: '/blog' },
+  { num: '05', label: 'Contact', id: 'contact' },
 ]
 
 const SOCIALS = [
@@ -25,6 +27,9 @@ function getLenis(): Lenis | undefined {
 export default function Menu() {
   const [open, setOpen] = useState(false)
   const [pastHero, setPastHero] = useState(false)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const onHome = pathname === '/'
 
   useEffect(() => {
     const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.6)
@@ -39,8 +44,13 @@ export default function Menu() {
     else lenis?.start()
   }, [open])
 
-  const goTo = (id: string) => {
+  const goTo = (link: (typeof LINKS)[number]) => {
     setOpen(false)
+    const { id, path } = link
+    if (path || !onHome) {
+      setTimeout(() => navigate(path ?? `/#${id}`), 350)
+      return
+    }
     const el = document.getElementById(id)
     if (!el) return
     // let the overlay start closing before the scroll kicks in
@@ -51,7 +61,7 @@ export default function Menu() {
     }, 350)
   }
 
-  const visible = pastHero || open
+  const visible = pastHero || open || !onHome
 
   return (
     <>
@@ -106,7 +116,7 @@ export default function Menu() {
                     animate={{ y: 0 }}
                     exit={{ y: '110%' }}
                     transition={{ duration: 0.7, delay: 0.15 + i * 0.07, ease: EASE }}
-                    onClick={() => goTo(link.id)}
+                    onClick={() => goTo(link)}
                     className="group flex items-baseline gap-4 sm:gap-8 py-4 sm:py-5 text-left w-full"
                   >
                     <span className="text-[11px] sm:text-xs text-[#E1E0CC]/40 tracking-[0.25em]">

@@ -30,7 +30,7 @@ export default function Footer() {
     <footer id="contact" className="relative bg-black pt-24 sm:pt-32 md:pt-44 px-5 sm:px-8 md:px-12 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <p className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#E1E0CC]/50">
-          (04) — Contact
+          (05) — Contact
         </p>
 
         <motion.h2
